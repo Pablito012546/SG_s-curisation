@@ -30,4 +30,4 @@ EXPOSE 80
 # Étape 6 : Lancer le serveur Nginx et PHP-FPM
 # Cette commande lance Nginx au premier plan et le processus PHP-FPM pour exécuter votre code.
 # Le conteneur restera actif tant que ces processus sont en cours.
-CMD service php8.1-fpm start && nginx -g "daemon off;"
+CMD ["/bin/bash", "-c", "nginx -g 'daemon off;' & php-fpm"]
